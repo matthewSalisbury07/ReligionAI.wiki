@@ -270,8 +270,6 @@ A separate collection of retained themes can also be maintained so that archivin
 A typical project structure is:
 
 ```text
-NeuroNetLLMReligion/
-│
 ├── run_ai.py
 ├── nn_model.py
 ├── train_nn.py
