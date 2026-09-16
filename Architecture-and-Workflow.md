@@ -2,7 +2,7 @@ ReligionAI is composed of several cooperating systems rather than a single model
 
 ## High-Level Architecture
 
-```text
+
                   Local Religious Texts
                          │
                          ▼
@@ -51,7 +51,7 @@ ReligionAI is composed of several cooperating systems rather than a single model
              ▼                       ▼
        Permanent Journal       Daily Summary
        myJournal.txt           daily_summary.txt
-```
+
 
 # Main Components
 
@@ -59,9 +59,9 @@ ReligionAI is composed of several cooperating systems rather than a single model
 
 Location:
 
-```text
+
 data/texts/
-```
+
 
 The project reads `.txt` files from this directory.
 
@@ -77,7 +77,7 @@ The embedding system converts text into numerical vectors.
 
 Conceptually:
 
-```text
+
 Text
  ↓
 Tokenizer
@@ -85,7 +85,7 @@ Tokenizer
 Local Embedding Model
  ↓
 Vector
-```
+
 
 These vectors allow ReligionAI to compare the semantic similarity between a query and passages in the corpus.
 
@@ -93,9 +93,9 @@ The embedding database is stored locally.
 
 Example location:
 
-```text
+
 embeddings/embeddings.json
-```
+
 
 ## 3. Semantic Retrieval
 
@@ -122,9 +122,7 @@ The LLM is responsible for tasks such as:
 
 Example model configuration may use:
 
-```text
 llama3:8b
-```
 
 The exact Ollama model can be changed through configuration.
 
@@ -136,7 +134,6 @@ The neural network is intended to transform text representations into structured
 
 Conceptually:
 
-```text
 Embedding
    ↓
 Neural Network
@@ -144,7 +141,6 @@ Neural Network
 Category Outputs
    ↓
 -100% to +100%
-```
 
 The custom network is separate from the Ollama language model.
 
@@ -159,14 +155,11 @@ Scores can be stored over time.
 This allows ReligionAI to observe changes between runs.
 
 Example:
-
-```text
 Date        Fear     Certainty    Morality
 ------------------------------------------------
 Day 1       12%       18%          31%
 Day 2       19%       14%          35%
 Day 3       8%        27%          41%
-```
 
 The values are analytical outputs, not objective measurements.
 
@@ -176,14 +169,13 @@ ReligionAI attempts to identify recurring concepts and relationships.
 
 Examples include relationships involving:
 
-```text
 fear → mortality
 mortality → judgment
 judgment → morality
 morality → obedience
 obedience → certainty
 certainty → belief
-```
+
 
 The actual relationships are determined from the system's analysis rather than being treated as predetermined truths.
 
@@ -192,8 +184,6 @@ The actual relationships are determined from the system's analysis rather than b
 The idea graph represents relationships between concepts.
 
 A simplified example:
-
-```text
         Fear
          │
          ▼
@@ -204,7 +194,6 @@ A simplified example:
     │          │
     ▼          ▼
  Morality   Certainty
-```
 
 As the project develops, the graph can record:
 
@@ -239,14 +228,13 @@ It does **not** mean the program has consciousness or personal beliefs.
 
 The state can contain values such as:
 
-```text
+
 fear
 mortality
 confusion
 creator_belief
 certainty
 morality
-```
 
 These values can be updated after each analysis cycle.
 
@@ -254,7 +242,6 @@ These values can be updated after each analysis cycle.
 
 A normal run follows this general sequence:
 
-```text
 1. Start program
         ↓
 2. Load previous daily summary
@@ -284,7 +271,6 @@ A normal run follows this general sequence:
 14. Replace daily_summary.txt
         ↓
 15. Archive older material when required
-```
 
 ## Important Memory Rule
 
@@ -295,8 +281,6 @@ The current day's new summary is not used as input to its own generation.
 This prevents same-day recursive feedback.
 
 # Memory Flow
-
-```text
              Previous Day
                   │
                   ▼
@@ -318,12 +302,10 @@ This prevents same-day recursive feedback.
                   ▼
        daily_summary.txt
              REPLACED
-```
 
 The permanent journal remains separate:
 
-```text
 journals/myJournal.txt
-```
 
-and is never overwritten by this process.
+
+and this is never overwritten by this process.
