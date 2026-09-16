@@ -156,6 +156,7 @@ Scores can be stored over time.
 This allows ReligionAI to observe changes between runs.
 
 Example:
+
 Date        Fear     Certainty    Morality
 ------------------------------------------------
 Day 1       12%       18%          31%
@@ -186,6 +187,7 @@ The actual relationships are determined from the system's analysis rather than b
 The idea graph represents relationships between concepts.
 
 A simplified example:
+
 
         Fear
          │
@@ -288,6 +290,7 @@ This prevents same-day recursive feedback.
 
 # Memory Flow
 
+
              Previous Day
                   │
                   ▼
@@ -323,6 +326,7 @@ and is never overwritten by this process.
 ReligionAI is composed of several cooperating systems rather than a single model.
 
 ## High-Level Architecture
+
 
                   Local Religious Texts
                          │
